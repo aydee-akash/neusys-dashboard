@@ -4,7 +4,14 @@ A NeutralinoJS sample app that demonstrates multiple native API namespaces throu
 
 ## Screenshots
 
-<!-- Add screenshots here -->
+### System Info
+![System Info](screenshots/screenshot.1773099364.jpg)
+
+### File Browser
+![File Browser](screenshots/screenshot.1773099414.jpg)
+
+### Settings
+![Settings](screenshots/screenshot.1773099425.jpg)
 
 ## APIs Demonstrated
 
