@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuSys Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Sidebar -->
+    <nav id="sidebar">
+        <div class="sidebar-header">
+            <h2>NEUSYS</h2>
+            <span class="subtitle">v1.0.0 / system monitor</span>
+        </div>
+        <ul class="nav-links">
+            <li class="active" data-page="system-info">
+                <span class="nav-icon">&gt;_</span>
+                <span class="nav-label">System Info</span>
+            </li>
+            <li data-page="file-browser">
+                <span class="nav-icon">/:</span>
+                <span class="nav-label">File Browser</span>
+            </li>
+            <li data-page="clipboard">
+                <span class="nav-icon">cb</span>
+                <span class="nav-label">Clipboard</span>
+            </li>
+            <li data-page="settings">
+                <span class="nav-icon">%</span>
+                <span class="nav-label">Settings</span>
+            </li>
+            <li data-page="about">
+                <span class="nav-icon">?</span>
+                <span class="nav-label">About</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <button id="btn-exit" title="Exit App">exit</button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="content">
+
+        <!-- System Info -->
+        <section id="page-system-info" class="page active">
+            <h1>System Information</h1>
+            <p class="page-desc">Neutralino.computer + Neutralino.os</p>
+
+            <div class="sep"></div>
+
+            <div class="section-label">Hardware</div>
+            <div class="cards-grid">
+                <div class="card" id="card-os">
+                    <h3>Operating System</h3>
+                    <div class="card-body" id="os-info"><span class="loading-text">loading...</span></div>
+                </div>
+                <div class="card" id="card-cpu">
+                    <h3>CPU</h3>
+                    <div class="card-body" id="cpu-info"><span class="loading-text">loading...</span></div>
+                </div>
+                <div class="card" id="card-memory">
+                    <h3>Memory</h3>
+                    <div class="card-body" id="memory-info"><span class="loading-text">loading...</span></div>
+                </div>
+                <div class="card" id="card-kernel">
+                    <h3>Kernel</h3>
+                    <div class="card-body" id="kernel-info"><span class="loading-text">loading...</span></div>
+                </div>
+                <div class="card" id="card-arch">
+                    <h3>Architecture</h3>
+                    <div class="card-body" id="arch-info"><span class="loading-text">loading...</span></div>
+                </div>
+                <div class="card" id="card-display">
+                    <h3>Displays</h3>
+                    <div class="card-body" id="display-info"><span class="loading-text">loading...</span></div>
+                </div>
+            </div>
+
+            <div class="section-label">Environment</div>
+            <div class="cards-grid">
+                <div class="card" id="card-env">
+                    <h3>Environment Variables</h3>
+                    <div class="card-body" id="env-info"><span class="loading-text">loading...</span></div>
+                </div>
+                <div class="card" id="card-paths">
+                    <h3>System Paths</h3>
+                    <div class="card-body" id="paths-info"><span class="loading-text">loading...</span></div>
+                </div>
+            </div>
+
+            <div class="action-bar">
+                <button id="btn-copy-sysinfo" class="btn-primary">Copy to Clipboard</button>
+                <button id="btn-notify" class="btn-secondary">Send Notification</button>
+                <button id="btn-msgbox" class="btn-secondary">Message Box</button>
+            </div>
+        </section>
+
+        <!-- File Browser -->
+        <section id="page-file-browser" class="page">
+            <h1>File Browser</h1>
+            <p class="page-desc">Neutralino.filesystem</p>
+
+            <div class="sep"></div>
+
+            <div class="file-browser">
+                <div class="path-bar">
+                    <button id="btn-parent-dir" class="btn-small">../</button>
+                    <input type="text" id="current-path" value="C:\" readonly>
+                </div>
+                <div class="file-browser-content">
+                    <div class="file-list-container">
+                        <ul id="file-list">
+                            <li><span class="loading-text">loading...</span></li>
+                        </ul>
+                    </div>
+                    <div class="file-preview-container">
+                        <h3>Preview</h3>
+                        <div id="file-stats" class="file-stats"></div>
+                        <pre id="file-preview">Select a file to preview</pre>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <button id="btn-create-note" class="btn-primary">Create Note</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Clipboard -->
+        <section id="page-clipboard" class="page">
+            <h1>Clipboard</h1>
+            <p class="page-desc">Neutralino.clipboard</p>
+
+            <div class="sep"></div>
+
+            <div class="clipboard-section">
+                <div class="card wide">
+                    <h3>Write to Clipboard</h3>
+                    <div class="card-body">
+                        <textarea id="clipboard-write" placeholder="Type text to copy..."></textarea>
+                        <button id="btn-clipboard-write" class="btn-primary">Copy</button>
+                    </div>
+                </div>
+                <div class="card wide">
+                    <h3>Read from Clipboard</h3>
+                    <div class="card-body">
+                        <pre id="clipboard-read">Click button to read clipboard</pre>
+                        <button id="btn-clipboard-read" class="btn-secondary">Read</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Settings -->
+        <section id="page-settings" class="page">
+            <h1>Settings</h1>
+            <p class="page-desc">Neutralino.storage + Neutralino.window</p>
+
+            <div class="sep"></div>
+
+            <div class="cards-grid settings-grid">
+                <div class="card wide">
+                    <h3>Appearance</h3>
+                    <div class="card-body settings-row">
+                        <label>Theme</label>
+                        <div class="toggle-group">
+                            <button id="btn-theme-dark" class="btn-toggle active">Dark</button>
+                            <button id="btn-theme-light" class="btn-toggle">Light</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card wide">
+                    <h3>Window</h3>
+                    <div class="card-body">
+                        <div class="settings-row">
+                            <label>Title</label>
+                            <input type="text" id="input-title" value="NeuSys Dashboard">
+                            <button id="btn-set-title" class="btn-small">Set</button>
+                        </div>
+                        <div class="settings-row">
+                            <label>Size</label>
+                            <span id="window-size">---</span>
+                        </div>
+                        <div class="settings-row">
+                            <label>Fullscreen</label>
+                            <button id="btn-fullscreen" class="btn-secondary">Toggle</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="card wide">
+                    <h3>File Browser</h3>
+                    <div class="card-body settings-row">
+                        <label>Default Path</label>
+                        <input type="text" id="input-default-dir" value="C:\">
+                        <button id="btn-save-dir" class="btn-small">Save</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section id="page-about" class="page">
+            <h1>About</h1>
+            <p class="page-desc">Neutralino.app + Neutralino.os</p>
+
+            <div class="sep"></div>
+
+            <div class="about-section">
+                <div class="card wide">
+                    <h3>App Configuration</h3>
+                    <pre id="app-config"><span class="loading-text">loading...</span></pre>
+                </div>
+                <div class="card wide">
+                    <h3>NeuSys Dashboard</h3>
+                    <div class="card-body">
+                        <p>A NeutralinoJS system monitor demonstrating native API capabilities.</p>
+                        <p>Built for GSoC 2026 &mdash; NeutralinoJS organization.</p>
+                        <div class="sep"></div>
+                        <p class="section-label">APIs Used</p>
+                        <p>
+                            <code>computer</code> <code>os</code> <code>filesystem</code>
+                            <code>clipboard</code> <code>storage</code> <code>window</code>
+                            <code>app</code> <code>events</code> <code>debug</code>
+                        </p>
+                    </div>
+                </div>
+                <div class="card wide">
+                    <h3>Shell</h3>
+                    <div class="card-body">
+                        <p class="hint">os.execCommand()</p>
+                        <div class="settings-row">
+                            <input type="text" id="input-command" placeholder="e.g. whoami">
+                            <button id="btn-run-cmd" class="btn-primary">Run</button>
+                        </div>
+                        <pre id="cmd-output">Enter a command and click Run</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Status Bar -->
+    <footer id="status-bar">
+        <span id="status-text">Ready</span>
+        <span id="status-window-size"></span>
+    </footer>
+
+    <script src="js/neutralino.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
